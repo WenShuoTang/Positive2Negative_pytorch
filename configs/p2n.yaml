@@ -1,0 +1,46 @@
+seed: 3407
+
+experiment:
+  name: p2n_nafnet
+  output_dir: ./outputs
+
+model:
+  type: nafnet
+  in_channels: 3
+  out_channels: 3
+  width: 32
+
+train:
+  epochs: 16
+  batch_size: 1
+  patch_size: 256
+  num_workers: 8
+
+optimizer:
+  type: adamw
+  lr: 0.0001
+  weight_decay: 0.0001
+
+scheduler:
+  type: cosine
+  min_lr: 0.000001
+
+amp: true
+
+ema:
+  enable: true
+  decay: 0.999
+
+p2n:
+  sigma: 0.75
+  gamma_start: 2.0
+  gamma_end: 1.5
+
+dataset:
+  train_dir: ./dataset/BSD68/train
+  val_dir: ./dataset/BSD68/val
+
+save:
+  interval: 10
+
+resume: null
